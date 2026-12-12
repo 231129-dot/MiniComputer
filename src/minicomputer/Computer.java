@@ -4,10 +4,8 @@
  */
 package minicomputer;
 
-/**
- *
- * @author AL_mohtar
- */
+import java.util.ArrayList;
+
 public class Computer {
 
     private String name;
@@ -15,6 +13,7 @@ public class Computer {
     private RAM ram;
     private Storage storage;
     private boolean poweredOn;
+    private ArrayList<Connectable> devices;
 
     public Computer(String name, CPU cpu, RAM ram, Storage storage) {
 
@@ -24,6 +23,7 @@ public class Computer {
         this.storage = storage;
 
         poweredOn = false;
+        devices = new ArrayList<Connectable>();
     }
 
     public String getName() {
@@ -98,6 +98,87 @@ public class Computer {
         storage.displaySpecifications();
 
         displayPowerStatus();
+    }
+
+    // Phase 2
+
+    public void connectDevice(Connectable device) {
+
+        if (device.isConnected() == false) {
+            devices.add(device);
+            device.connect();
+        } else {
+            System.out.println("Device is already connected.");
+        }
+    }
+
+    public void disconnectDevice(Connectable device) {
+
+        if (devices.contains(device)) {
+            device.disconnect();
+            devices.remove(device);
+        } else {
+            System.out.println("Device is not connected.");
+        }
+    }
+
+    public void displayDevices() {
+
+        if (devices.size() == 0) {
+            System.out.println("No connected devices.");
+        } else {
+            for (int i = 0; i < devices.size(); i++) {
+                System.out.println(devices.get(i).getName());
+            }
+        }
+    }
+
+    public void replaceCPU(CPU newCPU) {
+
+        if (poweredOn == false) {
+            cpu = newCPU;
+            System.out.println("CPU replaced successfully.");
+        } else {
+            System.out.println("Turn OFF the computer first.");
+        }
+    }
+
+    public void replaceRAM(RAM newRAM) {
+
+        if (poweredOn == false) {
+            ram = newRAM;
+            System.out.println("RAM replaced successfully.");
+        } else {
+            System.out.println("Turn OFF the computer first.");
+        }
+    }
+
+    public void replaceStorage(Storage newStorage) {
+
+        if (poweredOn == false) {
+            storage = newStorage;
+            System.out.println("Storage replaced successfully.");
+        } else {
+            System.out.println("Turn OFF the computer first.");
+        }
+    }
+
+    public void readStorage() {
+
+        if (poweredOn == true) {
+            storage.readData();
+        } else {
+            System.out.println("Computer is OFF.");
+        }
+    }
+
+    public void writeStorage() {
+
+        if (poweredOn == true) {
+            storage.writeData();
+        } else {
+            System.out.println("Computer is OFF.");
+        }
     }
 }
 

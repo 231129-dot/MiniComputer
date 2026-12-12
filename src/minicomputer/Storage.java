@@ -8,8 +8,8 @@ package minicomputer;
  *
  * @author AL_mohtar
  */
-public class Storage {
-    
+public abstract class Storage {
+
     private String deviceName;
     private int totalCapacity;
     private int usedCapacity;
@@ -69,5 +69,9 @@ public class Storage {
         System.out.println("Used Capacity: " + usedCapacity + " GB");
         System.out.println("Available Capacity: " + getAvailableCapacity() + " GB");
     }
+
+    public abstract void readData();
+
+    public abstract void writeData();
 }
 
